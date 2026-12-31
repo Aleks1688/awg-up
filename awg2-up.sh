@@ -3,7 +3,8 @@
 #
 # Зачем отдельный скрипт: роутер знает только AWG 2.0, а приложение Amnezia и
 # установщик bivlked теперь выдают 3.x (HeaderProtectionKey), с которым роутер
-# не соединяется. Здесь используется установщик wiresock/amneziawg-install:
+# не соединяется. Здесь используется установщик wiresock/awg-server-tools
+# (бывш. wiresock/amneziawg-install, репозитарий переименован в 11.2026):
 # на чистой установке он остаётся на протоколе 2.0, а 3.x включается только
 # отдельным флагом, которого мы не передаём.
 #
@@ -24,10 +25,15 @@
 
 set -euo pipefail
 
-INSTALLER_URL="${INSTALLER_URL:-https://raw.githubusercontent.com/wiresock/amneziawg-install/main/amneziawg-install.sh}"
-# Хеш той версии установщика, код которой я читал. Если автор обновил файл,
-# скрипт остановится и покажет новый хеш.
-INSTALLER_SHA256="ddf230723ca0c4f3f0d137a27428471db74efd9222130359bdaeb932b73ca431"
+# URL привязан к конкретному коммиту (8a37796, 21.11.2026) — если автор
+# обновит main, наш установщик не поедет сам собой и хеш не разойдётся.
+# Обновление версии = явно поменять commit + хеш после чтения кода.
+INSTALLER_URL="${INSTALLER_URL:-https://raw.githubusercontent.com/wiresock/awg-server-tools/8a37796252bad5e24fc5fea3960971d9045793bc/amneziawg-install.sh}"
+# Хеш той версии установщика, код которой я читал (протокол 2.0 по умолчанию,
+# флаги --protocol-status/--disable-awg3/--add-client на месте, S4=0 допускается,
+# Ubuntu 26.04 поддерживается). Если автор обновит файл, скрипт остановится
+# и покажет новый хеш.
+INSTALLER_SHA256="be0846ec7792bd6a0eeadd8932cb6992f84f536e951763dfd17a129d26df1467"
 INSTALLER_PATH="${INSTALLER_PATH:-/root/amneziawg-install.sh}"
 AWG_DIR="${AWG_DIR:-/etc/amnezia/amneziawg}"
 HOME_DIR="${AWG_HOME:-/root}"

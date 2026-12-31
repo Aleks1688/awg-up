@@ -49,7 +49,7 @@ bash awg2-up.sh
 
 ### Что делает `awg2-up.sh`
 
-1. Скачивает установщик [wiresock/amneziawg-install](https://github.com/wiresock/amneziawg-install) и проверяет его SHA-256. Если файл у автора изменился, скрипт останавливается и показывает новый хеш, чтобы ты сам решил, доверять ему или нет.
+1. Скачивает установщик [wiresock/awg-server-tools](https://github.com/wiresock/awg-server-tools) (бывш. `wiresock/amneziawg-install`) и проверяет его SHA-256. URL закреплён за конкретным коммитом, поэтому обновления upstream сами по себе скрипт не ломают. Если хеш вдруг не совпал, скрипт останавливается и показывает новый хеш, чтобы ты сам решил, доверять ему или нет.
 2. Ставит сервер AmneziaWG 2.0 и создаёт первого клиента.
 3. Проверяет, что сервис запущен (иначе просит перезагрузку).
 4. Если на сервере стоит Docker, разрешает пересылку трафика для туннеля (см. ниже).
@@ -128,6 +128,6 @@ bash awg-up.sh
 
 ## Благодарности
 
-- [wiresock/amneziawg-install](https://github.com/wiresock/amneziawg-install): установщик, на котором работает `awg2-up.sh`.
+- [wiresock/awg-server-tools](https://github.com/wiresock/awg-server-tools) (бывш. `wiresock/amneziawg-install`): установщик, на котором работает `awg2-up.sh`.
 - [bivlked/amneziawg-installer](https://github.com/bivlked/amneziawg-installer): установщик, на котором работает `awg-up.sh`.
 - [Amnezia](https://amnezia.org/): сам протокол AmneziaWG.
